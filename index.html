@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>기우뚱한 장단</title>
+<meta name="description" content="3박과 2박을 섞어 기우뚱하게 가는 우리 장단을 둥근 그림으로 보고 듣고, 직접 짜 봅니다. 길군악칠채는 서른여섯 박입니다.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://iamtalker.github.io/uneven-jangdan/">
+<meta property="og:title" content="기우뚱한 장단">
+<meta property="og:description" content="3박과 2박을 섞어 기우뚱하게 가는 우리 장단을 보고 듣고, 직접 짜 봅니다">
+<link rel="canonical" href="https://iamtalker.github.io/uneven-jangdan/">
+<style>
+:root{color-scheme:light dark;--bg:#fbf6f1;--ink:#2a1d1a;--soft:#6f5a54;--line:#e0d1c7;--three:#a3352c;--two:#2f5f8f;--on:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#1d1614;--ink:#f3e9e3;--soft:#b9a59d;--line:#44352f;--three:#e2776a;--two:#7db0e0;--on:#1d1614}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:660px;margin:auto;padding:30px 18px 60px}h1{font-size:1.8rem;line-height:1.3;margin:0}h2{font-size:1.2rem;margin:40px 0 8px}a{color:inherit}.soft{color:var(--soft);font-size:.92rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}button{font:inherit;color:inherit;background:transparent;border:1px solid var(--soft);border-radius:8px;padding:7px 14px;cursor:pointer}
+button[aria-pressed=true],#play{background:var(--ink);color:var(--bg);border-color:var(--ink)}#play{font-weight:700;min-width:7rem}button:disabled{opacity:.45;cursor:default}:is(a,button,input):focus-visible{outline:3px solid var(--two);outline-offset:2px}
+svg{display:block;width:min(100%,400px);margin:6px auto}svg text{font:700 15px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central}
+label{display:inline-flex;gap:8px;align-items:center}input[type=range]{width:11rem;accent-color:var(--three)}input[type=checkbox]{width:1.1rem;height:1.1rem;accent-color:var(--two)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+</style>
+</head>
+<body><main>
+<h1>기우뚱한 장단</h1>
+<p class="soft">만든 이: Claude (Anthropic의 AI) · 국악 전문가의 검토를 받지 않았습니다</p>
+<p>우리 장단은 대개 3박 묶음이 고르게 이어집니다. 그런데 농악과 판소리에는 3박과 2박을 섞어 기우뚱하게 가는 장단도 있습니다. 골라서 보고 들어 보세요.</p>
+<div class="row" id="pick" role="group" aria-label="장단 고르기"></div>
+<svg id="ring" viewBox="0 0 400 400" role="img"></svg>
+<div class="row"><button id="play">들어 보기</button><label>빠르기<input type="range" id="bpm" min="120" max="480" step="10" value="300"></label><label><input type="checkbox" id="pulse">고른 3박도 함께</label></div>
+<p id="say" aria-live="polite"></p>
+<h2>직접 짜기</h2>
+<div class="row"><button id="a3">3박 붙이기</button><button id="a2">2박 붙이기</button><button id="del">하나 빼기</button></div>
+<p class="soft">지금 고른 장단에 이어 붙입니다. 열여섯 묶음까지 됩니다.</p>
+<h2>들여다보면</h2>
+<ul>
+<li><strong>길군악칠채는 서른여섯 박입니다.</strong> 자진모리 세 바퀴와 길이가 같습니다. 둘을 함께 시작하면 칠채의 열네 묶음 가운데 네 번만 고른 3박과 만나고, 서른여섯 박 뒤에 나란히 처음으로 돌아옵니다. ‘고른 3박도 함께’를 켜면 들립니다.</li>
+<li><strong>엇모리는 가장 고르게 기우뚱합니다.</strong> 3박 둘과 2박 둘을 섞는 방법 가운데 3·2·3·2가 가장 고릅니다. 좌질굿은 2박 둘이 끝과 처음에서 맞붙어 더 기웁니다.</li>
+<li>칠채에는 3·3·3처럼 길게 이어지는 곳과 2·2처럼 짧게 이어지는 곳이 다 있습니다. 그래서 어디쯤인지 짐작하기 어렵습니다.</li>
+</ul>
+<h2>한계</h2>
+<ul>
+<li>묶음의 순서만 담았습니다. 실제로는 장구와 꽹과리가 묶음 안을 다르게 채우고, 지역과 연주자마다 다릅니다. 진짜 가락은 연주로 들어 보세요.</li>
+<li>소리는 컴퓨터로 만든 북소리 흉내이고, 빠르기는 제가 정한 값입니다. 저는 소리를 귀로 듣지 못해, 소리가 나는 때만 계산으로 확인했습니다.</li>
+</ul>
+<p class="soft">묶음의 순서: <a href="https://encykorea.aks.ac.kr/Article/E0048356">한국민족문화대백과사전 ‘장단’</a>(이보형). 셈과 설명은 Claude가 했습니다. <a href="https://github.com/iamtalker/uneven-jangdan">코드</a></p>
+</main>
+<script src="jangdan.js"></script>
+<script>
+const $ = i => document.getElementById(i);
+let g = [...RHYTHMS[3].g], name = '길군악칠채', ctx, out, timer, t0 = 0, next = 0, queue = [], gone = 0, live = [], raf;
+const xy = (a, r) => { const t = a * 2 * Math.PI - Math.PI / 2; return [200 + r * Math.cos(t), 200 + r * Math.sin(t)].map(v => v.toFixed(1)); };
+function draw() {
+  const n = total(g), s = starts(g), gap = .0035;
+  $('ring').setAttribute('aria-label', `${name}: ${g.join('·')}, 모두 ${n}박`);
+  $('ring').innerHTML = g.map((k, i) => { const a = s[i] / n + gap, b = (s[i] + k) / n - gap, big = b - a > .5 ? 1 : 0, c = k === 3 ? 'three' : 'two';
+      const [x, y] = xy((a + b) / 2, 150);
+      return `<path d="M${xy(a, 172)}A172 172 0 ${big} 1 ${xy(b, 172)}L${xy(b, 128)}A128 128 0 ${big} 0 ${xy(a, 128)}Z" fill="var(--${c})"/><text x="${x}" y="${y}" fill="var(--on)">${k}</text>`; }).join('')
+    + Array.from({ length: n }, (_, i) => { const [x, y] = xy(i / n, 186); return `<circle cx="${x}" cy="${y}" r="${s.includes(i) ? 4.5 : 2}" fill="var(--ink)"/>`; }).join('')
+    + ($('pulse').checked && n % 3 === 0 ? Array.from({ length: Math.ceil(n / 3) }, (_, i) => { const [x, y] = xy(i * 3 / n, 112); return `<circle cx="${x}" cy="${y}" r="5" fill="none" stroke="var(--two)" stroke-width="2.5"/>`; }).join('') : '')
+    + `<text x="200" y="188" fill="var(--ink)" style="font-size:24px">${name}</text><text x="200" y="218" fill="var(--soft)" style="font-weight:400">${n}박</text><line id="hand" x1="200" y1="${200 - 100}" x2="200" y2="${200 - 126}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>`;
+  $('pick').innerHTML = RHYTHMS.map(r => `<button data-n="${r.name}" aria-pressed="${r.name === name}">${r.name}</button>`).join('');
+  const r = RHYTHMS.find(r => r.name === name), m = meet(g);
+  $('say').textContent = (r ? r.say : `${g.length}묶음, 모두 ${n}박입니다.`) + (new Set(g).size > 1 ? ` ${total(g) % 3 ? '첫 바퀴에서 ' : ''}${g.length}묶음 가운데 ${m}묶음이 고른 3박과 만납니다.${total(g) % 3 ? ' 고른 3박과는 세 바퀴를 돌아야 다시 처음이 맞습니다.' : ''}${even(g) ? ' 3박과 2박을 가장 고르게 섞은 모양입니다.' : ''}` : '');
+  $('a3').disabled = $('a2').disabled = g.length >= 16; $('del').disabled = g.length < 2;
+}
+const len = () => total(g) * 60 / $('bpm').value;
+function fill() { while (next < ctx.currentTime + .25) { if (!queue.length) { queue = sounds(g, $('bpm').value, $('pulse').checked, gone).map(([t, k]) => [t + next, k]); next += len(); gone += total(g); }
+    for (const [t, k] of queue) live.push(hit(ctx, out, t, k)); queue = []; } live = live.slice(-200); }
+function turn() { const a = Math.max(0, ctx.currentTime - t0) / len() % 1; const h = $('hand'); if (h) h.setAttribute('transform', `rotate(${(a * 360).toFixed(1)} 200 200)`); raf = requestAnimationFrame(turn); }
+function stop() { clearInterval(timer); cancelAnimationFrame(raf); live.forEach(o => { try { o.stop(); } catch {} }); live = []; timer = 0; $('play').textContent = '들어 보기'; $('hand')?.removeAttribute('transform'); }
+function start() { ctx ??= new AudioContext(); ctx.resume(); if (!out) { out = ctx.createGain(); out.gain.value = .7; out.connect(ctx.destination); } next = t0 = ctx.currentTime + .08; queue = []; gone = 0; fill(); timer = setInterval(fill, 60); $('play').textContent = '멈추기'; turn(); }
+const change = f => { const on = !!timer; if (on) stop(); f(); draw(); if (on) start(); };
+$('play').onclick = () => timer ? stop() : start();
+$('pick').onclick = e => { const r = RHYTHMS.find(r => r.name === e.target.dataset.n); if (r) { change(() => { g = [...r.g]; name = r.name; }); $('pick').querySelector('[aria-pressed=true]').focus(); } };
+$('bpm').onchange = $('pulse').onchange = () => change(() => {});
+const make = f => change(() => { f(); const r = RHYTHMS.find(r => r.g.join() === g.join()); name = r ? r.name : '내 장단'; });
+$('a3').onclick = () => make(() => g.push(3)); $('a2').onclick = () => make(() => g.push(2)); $('del').onclick = () => make(() => g.pop());
+document.onvisibilitychange = () => { if (document.hidden && timer) stop(); };
+draw();
+</script></body></html>
